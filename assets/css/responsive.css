@@ -1,0 +1,85 @@
+/* ============================================================
+   responsive.css — 반응형 (태블릿·모바일)
+   수정: 화면 크기별 레이아웃 이곳에서 관리
+============================================================ */
+
+/* ── 태블릿 (1024px 이하) ─────────────────────────── */
+@media(max-width:1024px){
+  .services-grid { grid-template-columns:repeat(2,1fr); }
+  .testi-grid    { grid-template-columns:repeat(2,1fr); }
+  .price-grid    { grid-template-columns:repeat(2,1fr); }
+  .about-grid    { grid-template-columns:1fr; gap:40px; }
+  .about-visual  { height:360px; }
+  .footer-grid   { grid-template-columns:1fr 1fr; gap:32px; }
+  .admin-shell   { max-width:96vw; }
+  #nav           { padding:0 28px; }
+}
+
+/* ── 모바일 (640px 이하) ──────────────────────────── */
+@media(max-width:640px){
+  /* 네비 */
+  #nav           { padding:0 16px; height:60px; }
+  .nav-center    { display:none; }
+  .nav-logo span { font-size:1.1rem; }
+  .dn-btn        { padding:4px 9px; font-size:0.7rem; gap:3px; }
+  .admin-trigger { padding:6px 11px; font-size:0.74rem; }
+  .nav-cta       { padding:7px 14px; font-size:0.78rem; }
+
+  /* 히어로 */
+  #hero          { min-height:100svh; }
+  .hero-text     { margin-top:-120px; padding:0 16px; }
+  .hero-pill     { font-size:0.62rem; letter-spacing:0.8px; padding:5px 13px; margin-bottom:16px; white-space:normal; text-align:center; }
+  .hero-title    { font-size:clamp(1.9rem,8vw,2.8rem); line-height:1.13; margin-bottom:14px; }
+  .hero-sub      { font-size:0.88rem; margin-bottom:26px; }
+  .hero-actions  { flex-direction:column; align-items:center; gap:10px; }
+  .btn-hero-primary, .btn-hero-ghost { width:100%; justify-content:center; padding:13px 24px; font-size:0.92rem; }
+  .hero-stats    { gap:8px; bottom:14px; }
+  .stat-chip     { padding:9px 13px; min-width:76px; border-radius:12px; }
+  .stat-num      { font-size:1.1rem; }
+  .stat-label    { font-size:0.6rem; }
+
+  /* 마퀴 */
+  .marquee-inner span { padding:0 18px; font-size:0.7rem; }
+
+  /* 씬 띠 */
+  #scene-section { height:240px; }
+
+  /* 섹션 */
+  .section-inner { padding:60px 0; }
+  .container     { padding:0 16px; }
+  h2.sec-title   { font-size:clamp(1.6rem,5.5vw,2.1rem); }
+  .sec-sub       { font-size:0.9rem; }
+
+  /* 그리드 단일 컬럼 */
+  .services-grid,
+  .testi-grid,
+  .price-grid    { grid-template-columns:1fr; gap:14px; }
+  .about-grid    { grid-template-columns:1fr; gap:24px; }
+  .about-visual  { height:260px; }
+  .about-stats   { grid-template-columns:1fr 1fr; gap:10px; }
+  .astat         { padding:14px; }
+  .astat-num     { font-size:1.4rem; }
+
+  /* 서비스 카드 */
+  .srv-card      { padding:22px 18px; }
+  .srv-icon      { width:44px; height:44px; font-size:1.2rem; }
+
+  /* 가격 */
+  .price-card    { padding:28px 20px; }
+
+  /* CTA */
+  #cta-band      { padding:60px 0; }
+  .cta-inputs    { grid-template-columns:1fr; gap:10px; max-width:100%; }
+
+  /* 푸터 */
+  .footer-grid   { grid-template-columns:1fr; gap:28px; }
+  .footer-bottom { flex-direction:column; gap:10px; text-align:center; }
+  footer         { padding:48px 0 28px; }
+
+  /* 관리자 패널 */
+  .admin-shell   { flex-direction:column; height:92svh; border-radius:18px; }
+  .admin-sidebar { width:100%; max-height:190px; overflow-y:auto; }
+  .admin-main    { padding:18px 14px; }
+  .f-row         { grid-template-columns:1fr; }
+  .dash-grid     { grid-template-columns:1fr 1fr; }
+}

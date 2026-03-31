@@ -1,0 +1,119 @@
+/* ============================================================
+   admin.css — 관리자 패널 스타일
+   수정: 트리·패널·폼·버튼 이곳에서 관리
+============================================================ */
+
+/* 오버레이 */
+#admin-overlay {
+  display:none; position:fixed; inset:0; z-index:9999;
+  background:rgba(2,6,15,0.93);
+  backdrop-filter:blur(10px);
+  align-items:center; justify-content:center; padding:20px;
+}
+#admin-overlay.open { display:flex; }
+
+/* 패널 쉘 */
+.admin-shell {
+  width:100%; max-width:1020px; height:88vh; max-height:720px;
+  background:#040d07;
+  border:1px solid rgba(0,245,196,0.15);
+  border-radius:28px; overflow:hidden; display:flex;
+  box-shadow:0 40px 120px rgba(0,0,0,0.7),0 0 60px rgba(0,245,196,0.05);
+}
+
+/* ── 사이드바 트리 ── */
+.admin-sidebar {
+  width:252px; flex-shrink:0;
+  background:#020a04;
+  border-right:1px solid rgba(0,245,196,0.08);
+  display:flex; flex-direction:column;
+}
+.sidebar-head { padding:24px 20px; border-bottom:1px solid rgba(0,245,196,0.08); }
+.sidebar-head h3 { font-family:'Syne',sans-serif; font-size:1rem; font-weight:700; color:var(--accent); display:flex; align-items:center; gap:8px; }
+.sidebar-head p  { font-size:0.75rem; color:rgba(255,255,255,0.3); margin-top:4px; }
+.sidebar-nav { flex:1; overflow-y:auto; padding:10px 0; }
+
+/* 트리 */
+.tree-group { margin-bottom:2px; }
+.tree-parent {
+  display:flex; align-items:center; gap:10px;
+  padding:11px 20px; cursor:pointer;
+  color:rgba(200,240,220,0.55); font-size:0.86rem; font-weight:500;
+  transition:all 0.2s; border-left:2px solid transparent; user-select:none;
+}
+.tree-parent:hover { background:rgba(0,245,196,0.04); color:#fff; }
+.tree-parent.open  { color:#fff; border-left-color:rgba(0,245,196,0.4); background:rgba(0,245,196,0.03); }
+.tree-arrow { margin-left:auto; font-size:0.65rem; transition:transform 0.25s; opacity:0.5; }
+.tree-parent.open .tree-arrow { transform:rotate(90deg); opacity:1; }
+.tree-children { display:none; padding:4px 0; }
+.tree-children.open { display:block; }
+.tree-leaf {
+  display:flex; align-items:center; gap:9px;
+  padding:9px 20px 9px 42px; cursor:pointer;
+  color:rgba(180,240,210,0.4); font-size:0.82rem;
+  transition:all 0.2s; border-left:2px solid transparent; user-select:none;
+}
+.tree-leaf:hover  { background:rgba(0,245,196,0.03); color:rgba(255,255,255,0.8); }
+.tree-leaf.active { color:var(--accent); background:rgba(0,245,196,0.06); border-left-color:var(--accent); }
+
+/* ── 메인 콘텐츠 ── */
+.admin-main { flex:1; overflow-y:auto; padding:32px 36px; position:relative; }
+.panel-close {
+  position:absolute; top:20px; right:20px;
+  width:32px; height:32px; border-radius:8px;
+  background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1);
+  color:rgba(255,255,255,0.5); font-size:1rem;
+  cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.2s;
+}
+.panel-close:hover { background:rgba(255,77,141,0.15); color:var(--pink); border-color:var(--pink); }
+
+/* 패널 전환 */
+.panel { display:none; }
+.panel.active { display:block; }
+.panel-title { font-family:'Syne',sans-serif; font-size:1.3rem; font-weight:700; margin-bottom:6px; }
+.panel-sub   { font-size:0.82rem; color:rgba(255,255,255,0.4); margin-bottom:28px; }
+
+/* 폼 요소 */
+.f-label { display:block; font-size:0.78rem; font-weight:600; color:rgba(180,240,210,0.5); margin-bottom:7px; letter-spacing:0.5px; text-transform:uppercase; }
+.f-input, .f-textarea, .f-select {
+  width:100%; padding:11px 15px;
+  background:rgba(0,245,196,0.03); border:1px solid rgba(0,245,196,0.1);
+  border-radius:10px; color:#e8fff6;
+  font-size:0.9rem; font-family:'Noto Sans KR',sans-serif;
+  outline:none; transition:border-color 0.2s; margin-bottom:16px;
+}
+.f-input:focus, .f-textarea:focus { border-color:rgba(0,245,196,0.4); }
+.f-textarea { resize:vertical; min-height:120px; }
+.f-select option { background:#040d07; }
+.f-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+
+/* 버튼 */
+.btn-save      { display:inline-flex; align-items:center; gap:6px; padding:10px 22px; border-radius:10px; background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#000; font-weight:700; border:none; cursor:pointer; font-family:'Noto Sans KR',sans-serif; font-size:0.88rem; transition:all 0.2s; }
+.btn-save:hover{ transform:translateY(-1px); box-shadow:0 4px 16px rgba(0,245,196,0.3); }
+.btn-secondary { display:inline-flex; align-items:center; gap:6px; padding:9px 18px; border-radius:10px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); color:rgba(255,255,255,0.7); font-size:0.85rem; cursor:pointer; font-family:'Noto Sans KR',sans-serif; transition:all 0.2s; }
+.btn-secondary:hover{ background:rgba(255,255,255,0.1); }
+.btn-danger    { display:inline-flex; align-items:center; gap:6px; padding:9px 18px; border-radius:10px; background:rgba(255,77,141,0.1); border:1px solid rgba(255,77,141,0.2); color:var(--pink); font-size:0.85rem; cursor:pointer; font-family:'Noto Sans KR',sans-serif; transition:all 0.2s; }
+.btn-danger:hover{ background:rgba(255,77,141,0.2); }
+
+/* 목록 아이템 */
+.list-item {
+  display:flex; align-items:center; gap:12px;
+  background:rgba(0,245,196,0.02); border:1px solid rgba(0,245,196,0.07);
+  border-radius:12px; padding:14px 16px; margin-bottom:10px;
+}
+.list-item-main { flex:1; }
+.list-item-title{ font-size:0.9rem; font-weight:600; margin-bottom:2px; }
+.list-item-meta { font-size:0.75rem; color:rgba(180,240,210,0.35); }
+.list-actions   { display:flex; gap:6px; }
+.act-btn        { padding:5px 12px; border-radius:7px; font-size:0.78rem; font-weight:600; border:none; cursor:pointer; transition:all 0.2s; font-family:'Noto Sans KR',sans-serif; }
+.act-edit       { background:rgba(0,207,255,0.12); color:#00cfff; }
+.act-edit:hover { background:rgba(0,207,255,0.22); }
+.act-del        { background:rgba(255,77,141,0.12); color:var(--pink); }
+.act-del:hover  { background:rgba(255,77,141,0.22); }
+.badge-tag      { display:inline-block; padding:2px 9px; border-radius:20px; background:rgba(0,245,196,0.1); border:1px solid rgba(0,245,196,0.2); color:var(--accent); font-size:0.72rem; font-weight:600; margin-right:4px; }
+
+/* 대시보드 카드 */
+.dash-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-bottom:28px; }
+.dash-card { background:rgba(0,245,196,0.03); border:1px solid rgba(0,245,196,0.08); border-radius:14px; padding:18px; }
+.dash-card-num   { font-family:'Syne',sans-serif; font-size:2.2rem; font-weight:800; color:var(--accent); }
+.dash-card-label { font-size:0.78rem; color:rgba(180,240,210,0.4); margin-top:3px; }

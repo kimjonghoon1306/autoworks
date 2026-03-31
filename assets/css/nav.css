@@ -1,0 +1,91 @@
+/* ============================================================
+   nav.css — 네비게이션 스타일
+   수정: 헤더·로고·메뉴·낮밤 토글·버튼 이곳에서 관리
+============================================================ */
+
+#nav {
+  position:fixed; top:0; left:0; right:0; z-index:900;
+  height:68px;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 48px;
+  background:var(--nav-bg);
+  backdrop-filter:blur(24px) saturate(180%);
+  border-bottom:1px solid var(--card-border);
+  transition:var(--transition);
+}
+
+/* 로고 */
+.nav-logo {
+  font-family:'Syne', sans-serif;
+  font-size:1.45rem; font-weight:800;
+  display:flex; align-items:center; gap:8px;
+  text-decoration:none; color:inherit;
+}
+.nav-logo-icon {
+  width:32px; height:32px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  border-radius:8px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1rem;
+}
+.nav-logo span {
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+
+/* 센터 메뉴 */
+.nav-center { display:flex; align-items:center; gap:36px; }
+.nav-center a {
+  font-size:0.88rem; font-weight:500;
+  color:var(--text-muted); text-decoration:none;
+  transition:color 0.25s; letter-spacing:0.3px;
+}
+.nav-center a:hover { color:var(--accent); }
+
+/* 우측 버튼 그룹 */
+.nav-right { display:flex; align-items:center; gap:12px; }
+
+/* 낮/밤 토글 */
+.daynight-toggle {
+  display:flex; align-items:center;
+  background:var(--card-bg);
+  border:1px solid var(--card-border);
+  border-radius:22px; padding:3px;
+  transition:var(--transition);
+}
+.dn-btn {
+  display:flex; align-items:center; gap:5px;
+  padding:5px 12px; border-radius:18px;
+  font-size:0.78rem; font-weight:600;
+  cursor:pointer; border:none;
+  background:transparent; color:var(--text-muted);
+  font-family:'Noto Sans KR', sans-serif;
+  transition:all 0.3s;
+}
+.dn-btn.active {
+  background:var(--accent); color:#000;
+  box-shadow:0 0 12px var(--glow);
+}
+
+/* 관리자 버튼 */
+.admin-trigger {
+  display:flex; align-items:center; gap:6px;
+  padding:8px 18px; border-radius:20px;
+  background:rgba(255,107,58,0.12);
+  border:1px solid rgba(255,107,58,0.3);
+  color:var(--warm);
+  font-size:0.82rem; font-weight:600;
+  cursor:pointer; transition:all 0.25s;
+  font-family:'Noto Sans KR', sans-serif;
+}
+.admin-trigger:hover { background:var(--warm); color:#fff; }
+
+/* CTA 버튼 */
+.nav-cta {
+  padding:9px 22px; border-radius:20px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#000; font-size:0.85rem; font-weight:700;
+  text-decoration:none; transition:all 0.3s;
+  box-shadow:0 0 20px rgba(0,245,196,0.2);
+}
+.nav-cta:hover { transform:translateY(-1px); box-shadow:0 4px 24px rgba(0,245,196,0.4); }

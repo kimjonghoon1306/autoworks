@@ -1,0 +1,41 @@
+/* ============================================================
+   theme.css — CSS 변수 & 테마 (낮/밤)
+   수정: 이 파일에서 색상·폰트 변수 관리
+============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Syne:wght@400;600;700;800&display=swap');
+
+:root {
+  /* ── NIGHT (deep forest green) ── */
+  --bg-primary:    #05120e;
+  --bg-secondary:  #071a12;
+  --accent:        #00f5c4;
+  --accent2:       #00e0a0;
+  --warm:          #ff7b3a;
+  --warm2:         #ffb347;
+  --pink:          #ff4d8d;
+  --gold:          #ffd700;
+  --text:          #e8fff6;
+  --text-muted:    rgba(180,240,210,0.55);
+  --card-bg:       rgba(0,245,196,0.04);
+  --card-border:   rgba(0,245,196,0.10);
+  --nav-bg:        rgba(5,18,14,0.92);
+  --glow:          rgba(0,245,196,0.18);
+  --transition:    all 0.75s cubic-bezier(0.4,0,0.2,1);
+}
+
+body.day-mode {
+  --bg-primary:    #edfff7;
+  --bg-secondary:  #d4f7eb;
+  --accent:        #009f6b;
+  --accent2:       #00c47e;
+  --warm:          #ff6b00;
+  --warm2:         #ff9500;
+  --pink:          #e91e8c;
+  --gold:          #e8a000;
+  --text:          #042d1a;
+  --text-muted:    rgba(4,45,26,0.60);
+  --card-bg:       rgba(255,255,255,0.65);
+  --card-border:   rgba(0,160,100,0.18);
+  --nav-bg:        rgba(237,255,247,0.94);
+  --glow:          rgba(0,159,107,0.15);
+}

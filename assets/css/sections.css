@@ -1,0 +1,142 @@
+/* ============================================================
+   sections.css — 서비스·소개·후기·요금제·CTA·푸터 스타일
+   수정: 각 섹션 카드·그리드·텍스트 이곳에서 관리
+============================================================ */
+
+/* ── SERVICES ─────────────────────────────────────── */
+#services { background:var(--bg-secondary); transition:var(--transition); }
+.services-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:60px; }
+
+.srv-card {
+  background:var(--card-bg); border:1px solid var(--card-border);
+  border-radius:20px; padding:32px 28px;
+  position:relative; overflow:hidden;
+  transition:all 0.4s cubic-bezier(0.4,0,0.2,1); cursor:default;
+}
+.srv-card::after {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(135deg,rgba(0,245,196,0.04),transparent);
+  opacity:0; transition:opacity 0.4s;
+}
+.srv-card:hover { transform:translateY(-8px); border-color:rgba(0,245,196,0.25); box-shadow:0 20px 50px rgba(0,0,0,0.3),0 0 30px rgba(0,245,196,0.06); }
+.srv-card:hover::after { opacity:1; }
+.srv-card-top { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:24px; }
+.srv-icon {
+  width:52px; height:52px; border-radius:14px;
+  background:linear-gradient(135deg,rgba(0,245,196,0.15),rgba(0,207,255,0.1));
+  border:1px solid rgba(0,245,196,0.2);
+  display:flex; align-items:center; justify-content:center; font-size:1.5rem; flex-shrink:0;
+}
+.srv-num { font-family:'Syne',sans-serif; font-size:3rem; font-weight:800; color:rgba(255,255,255,0.04); line-height:1; }
+body.day-mode .srv-num { color:rgba(0,0,0,0.05); }
+.srv-name { font-family:'Syne',sans-serif; font-size:1.1rem; font-weight:700; margin-bottom:10px; }
+.srv-desc { font-size:0.88rem; color:var(--text-muted); line-height:1.8; }
+.srv-link { display:inline-flex; align-items:center; gap:6px; margin-top:20px; font-size:0.82rem; font-weight:600; color:var(--accent); text-decoration:none; }
+.srv-link::after { content:'→'; transition:transform 0.2s; }
+.srv-link:hover::after { transform:translateX(4px); }
+
+/* 사람 씬 띠 */
+#scene-section { height:380px; position:relative; overflow:hidden; background:var(--bg-secondary); transition:var(--transition); }
+#people-canvas { width:100%; height:100%; display:block; }
+
+/* ── ABOUT ─────────────────────────────────────────── */
+#about { background:var(--bg-primary); transition:var(--transition); }
+.about-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+.about-visual { position:relative; height:480px; }
+#about-canvas { width:100%; height:100%; border-radius:28px; display:block; }
+.about-badge {
+  position:absolute; bottom:24px; left:24px;
+  background:var(--card-bg); border:1px solid var(--card-border);
+  backdrop-filter:blur(20px); border-radius:14px; padding:16px 20px;
+  display:flex; align-items:center; gap:12px;
+}
+.badge-dot { width:10px; height:10px; border-radius:50%; background:var(--accent); animation:pulse 2s infinite; }
+.badge-text { font-size:0.82rem; font-weight:600; }
+.badge-sub  { font-size:0.72rem; color:var(--text-muted); }
+.about-stats { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:44px; }
+.astat { background:var(--card-bg); border:1px solid var(--card-border); border-radius:16px; padding:20px; text-align:center; transition:all 0.3s; }
+.astat:hover { border-color:rgba(0,245,196,0.3); }
+.astat-num   { font-family:'Syne',sans-serif; font-size:1.9rem; font-weight:800; }
+.astat-label { font-size:0.75rem; color:var(--text-muted); margin-top:4px; }
+
+/* ── TESTIMONIALS ──────────────────────────────────── */
+#testimonials { background:var(--bg-secondary); transition:var(--transition); }
+.testi-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:60px; }
+.testi-card {
+  background:var(--card-bg); border:1px solid var(--card-border);
+  border-radius:20px; padding:30px; transition:all 0.3s;
+}
+.testi-card:hover { transform:translateY(-4px); border-color:rgba(0,245,196,0.2); }
+.testi-stars  { color:var(--gold); font-size:0.9rem; letter-spacing:2px; margin-bottom:16px; }
+.testi-text   { font-size:0.93rem; color:var(--text-muted); line-height:1.85; margin-bottom:24px; font-style:italic; }
+.testi-author { display:flex; align-items:center; gap:12px; }
+.testi-avatar { width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1rem; font-weight:700; flex-shrink:0; }
+.testi-name   { font-size:0.88rem; font-weight:600; }
+.testi-role   { font-size:0.75rem; color:var(--accent); margin-top:2px; }
+
+/* ── PRICING ───────────────────────────────────────── */
+#pricing { background:var(--bg-primary); transition:var(--transition); }
+.price-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:60px; }
+.price-card { background:var(--card-bg); border:1px solid var(--card-border); border-radius:24px; padding:38px 32px; transition:all 0.4s; position:relative; overflow:hidden; }
+.price-card.featured {
+  background:linear-gradient(145deg,rgba(0,245,196,0.07),rgba(0,207,255,0.04));
+  border-color:rgba(0,245,196,0.3);
+  box-shadow:0 0 50px rgba(0,245,196,0.06),inset 0 1px 0 rgba(0,245,196,0.1);
+}
+.price-card:hover { transform:translateY(-8px); }
+.price-badge   { display:inline-block; padding:4px 12px; border-radius:20px; background:var(--accent); color:#000; font-size:0.72rem; font-weight:700; letter-spacing:1px; text-transform:uppercase; margin-bottom:20px; }
+.price-name    { font-family:'Syne',sans-serif; font-size:1.05rem; font-weight:700; margin-bottom:10px; }
+.price-amount  { font-family:'Syne',sans-serif; font-size:2.6rem; font-weight:800; color:var(--accent); line-height:1; }
+.price-period  { font-size:0.85rem; color:var(--text-muted); font-weight:400; }
+.price-divider { height:1px; background:var(--card-border); margin:24px 0; }
+.price-feature { display:flex; align-items:flex-start; gap:10px; padding:7px 0; font-size:0.88rem; color:var(--text-muted); }
+.price-feature::before { content:'✓'; color:var(--accent); font-weight:700; flex-shrink:0; margin-top:1px; }
+.btn-price { width:100%; margin-top:28px; padding:13px; border-radius:14px; border:none; cursor:pointer; font-size:0.9rem; font-weight:700; transition:all 0.3s; font-family:'Noto Sans KR',sans-serif; }
+.btn-price-primary { background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#000; }
+.btn-price-primary:hover { box-shadow:0 0 30px rgba(0,245,196,0.4); transform:translateY(-2px); }
+.btn-price-ghost { background:var(--card-bg); border:1px solid var(--card-border); color:var(--text); }
+.btn-price-ghost:hover { border-color:var(--accent); color:var(--accent); }
+
+/* ── CTA BAND ──────────────────────────────────────── */
+#cta-band {
+  padding:90px 0;
+  background:linear-gradient(135deg,rgba(0,245,196,0.06),rgba(0,207,255,0.03));
+  border-top:1px solid var(--card-border); border-bottom:1px solid var(--card-border);
+  text-align:center; transition:var(--transition);
+}
+#cta-band h2 { font-family:'Syne',sans-serif; font-size:clamp(1.8rem,3vw,2.6rem); font-weight:800; margin-bottom:16px; }
+#cta-band p  { color:var(--text-muted); font-size:1.05rem; margin-bottom:40px; }
+.cta-inputs  { display:grid; grid-template-columns:1fr 1fr auto; gap:12px; max-width:560px; margin:0 auto; }
+.cta-input {
+  padding:13px 18px; border-radius:12px;
+  background:var(--card-bg); border:1px solid var(--card-border);
+  color:var(--text); font-size:0.9rem; outline:none;
+  transition:border-color 0.2s; font-family:'Noto Sans KR',sans-serif;
+}
+.cta-input:focus { border-color:var(--accent); }
+.cta-input::placeholder { color:var(--text-muted); }
+.btn-cta-submit {
+  padding:13px 28px; border-radius:12px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#000; font-weight:700; border:none; cursor:pointer;
+  font-family:'Noto Sans KR',sans-serif; white-space:nowrap;
+  transition:all 0.3s; font-size:0.9rem;
+}
+.btn-cta-submit:hover { transform:translateY(-2px); box-shadow:0 4px 20px rgba(0,245,196,0.3); }
+
+/* ── FOOTER ────────────────────────────────────────── */
+footer { background:var(--bg-primary); border-top:1px solid var(--card-border); padding:70px 0 40px; transition:var(--transition); }
+.footer-grid { display:grid; grid-template-columns:2.2fr 1fr 1fr 1fr; gap:48px; margin-bottom:60px; }
+.footer-logo-text { font-family:'Syne',sans-serif; font-size:1.4rem; font-weight:800; display:flex; align-items:center; gap:8px; margin-bottom:16px; }
+.footer-logo-text span { background:linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.footer-desc { font-size:0.87rem; color:var(--text-muted); line-height:1.85; }
+.footer-social { display:flex; gap:10px; margin-top:24px; }
+.social-btn { width:36px; height:36px; border-radius:10px; background:var(--card-bg); border:1px solid var(--card-border); display:flex; align-items:center; justify-content:center; font-size:0.9rem; cursor:pointer; transition:all 0.2s; text-decoration:none; color:var(--text); }
+.social-btn:hover { border-color:var(--accent); transform:translateY(-2px); }
+.footer-col-title { font-size:0.82rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--text-muted); margin-bottom:20px; }
+.footer-links { list-style:none; display:flex; flex-direction:column; gap:10px; }
+.footer-links a { font-size:0.88rem; color:var(--text-muted); text-decoration:none; transition:color 0.2s; }
+.footer-links a:hover { color:var(--accent); }
+.footer-bottom { display:flex; justify-content:space-between; align-items:center; padding-top:30px; border-top:1px solid var(--card-border); }
+.footer-bottom p { font-size:0.82rem; color:var(--text-muted); }
+.footer-flags { display:flex; gap:8px; font-size:1.2rem; }
